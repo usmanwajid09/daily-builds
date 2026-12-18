@@ -1,0 +1,15 @@
+import os,sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vineyard_api.vineyard_api import create_app
+
+client = create_app().test_client()
+print("batch:", client.post("/batches", json={"name": "Reserve Red", "varietal": "Cabernet Sauvignon", "vintage": 2021, "bottles": 120, "price_per_bottle": 28}).get_json())
+print("batch:", client.post("/batches", json={"name": "Estate White", "varietal": "Chardonnay", "vintage": 2023, "bottles": 80, "price_per_bottle": 22}).get_json())
+print("tasting:", client.post("/tastings", json={"date": "2026-12-26", "start_hour": 14, "capacity": 12}).get_json())
+print("booking:", client.post("/bookings", json={"tasting_id": 1, "guest": "Usman", "party_size": 4}).get_json())
+print("booking:", client.post("/bookings", json={"tasting_id": 1, "guest": "Ali", "party_size": 6}).get_json())
+full = client.post("/bookings", json={"tasting_id": 1, "guest": "Sara", "party_size": 5})
+print("over-capacity status:", full.status_code, full.get_json())
+print("sale:", client.post("/sales", json={"batch_id": 1, "customer": "Usman", "bottles": 6}).get_json())
+print("sale:", client.post("/sales", json={"batch_id": 2, "customer": "Ali", "bottles": 3}).get_json())
+print("batch after:", client.get("/batches/1").get_json())
+print("revenue:", client.get("/revenue").get_json())
