@@ -1,0 +1,3 @@
+from .golf_course_api import create_app
+
+__all__ = ["create_app"]
